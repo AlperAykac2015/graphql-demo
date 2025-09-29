@@ -1,0 +1,109 @@
+### Simple Query over HTTP
+//TIP We just write a GraphQL query in the request body
+GRAPHQL http://{{exampleServer}}/graphql
+
+query MyQuery {
+    sayHello
+}
+
+###################
+GRAPHQL http://{{exampleServer}}/graphql
+
+query MyPets {
+    pets {
+        name
+        color
+    }
+}
+
+###################
+GRAPHQL http://{{exampleServer}}/graphql
+
+query MyCustomers {
+    customers {
+        id
+        name
+        age
+        city
+    }
+}
+
+###################
+GRAPHQL http://{{exampleServer}}/graphql
+
+query allcusotmer {
+    allCust {
+        id
+        name
+        age
+        city
+    }
+}
+
+###################
+GRAPHQL http://{{exampleServer}}/graphql
+
+query custById {
+    customersById(id: 1611562005) {
+        id
+        name
+        age
+        city
+    }
+}
+
+###################
+GRAPHQL http://{{exampleServer}}/graphql
+
+query customersByName {
+    customersByName(name: "customer1") {
+        id
+        name
+        age
+        city
+    }
+}
+
+###################
+GRAPHQL http://{{exampleServer}}/graphql
+
+query customersNameContains {
+    customersNameContains(name: "custom") {
+        id
+        name
+        age
+        city
+        order {
+            description
+            id
+        }
+    }
+}
+
+###################
+GRAPHQL http://{{exampleServer}}/graphql
+
+query customerByOrder {
+    customerByOrder(id: 12) {
+        id
+        name
+        age
+        city
+        order {
+          description
+          id
+        }
+    }
+}
+
+###################
+GRAPHQL http://{{exampleServer}}/graphql
+
+query customerByAgeRange {
+    customerByAgeRange(filter: {minAge:10, maxAge:23}) {
+        id
+        name
+        age
+        city
+    }
+}

@@ -1,0 +1,37 @@
+type Query {
+    sayHello: String
+    pets: [Pet]
+    petty(name: String!): Pet
+    random: Int!
+    customers: [Customer]!
+    allCust: [Customer]!
+    customersById(id: ID!): Customer
+    customersByName(name: String!): [Customer]
+    customersNameContains(name: String!): [Customer]
+    customerByAgeRange(filter: AgeRangeFilter!): [Customer]
+    customerByOrder(id: ID!): [Customer]
+}
+
+
+type Pet  {
+    name: String
+    color: String
+}
+
+type Customer {
+    id: ID
+    name: String
+    age: Int
+    city: String
+    order: [CustomerOrder]
+}
+
+type CustomerOrder {
+    id : ID!
+    description: String
+}
+
+input AgeRangeFilter {
+    minAge: Int!
+    maxAge: Int!
+}
