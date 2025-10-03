@@ -1,0 +1,50 @@
+
+[
+  {
+    "id": 1,
+    "name": "Sam",
+    "age": 20,
+    "city": "London",
+    "orders": [
+      {
+        "id": 1,
+        "description": "order1"
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "name": "John",
+    "age": 30,
+    "city": "New York",
+    "orders": [
+      {
+        "id": 2,
+        "description": "order2"
+      },
+      {
+        "id": 3,
+        "description": "order3"
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "name": "Mike",
+    "age": 25,
+    "city": "Paris",
+    "orders": []
+  },
+  {
+    "id": 4,
+    "name": "Jake",
+    "age": 40,
+    "city": "Tokyo",
+    "orders": [
+      {
+        "id": 4,
+        "description": "order4"
+      }
+    ]
+  }
+]

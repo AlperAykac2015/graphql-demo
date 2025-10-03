@@ -25,4 +25,12 @@ public class CustomerOrder {
     public void setDescription(String description) {
         this.description = description;
     }
+
+    @Override
+    public String toString() {
+        return "CustomerOrder{" +
+                "id=" + id +
+                ", description='" + description + '\'' +
+                '}';
+    }
 }

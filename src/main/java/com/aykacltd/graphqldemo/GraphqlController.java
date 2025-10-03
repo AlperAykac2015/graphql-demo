@@ -1,12 +1,11 @@
 package com.aykacltd.graphqldemo;
 
 import com.aykacltd.graphqldemo.service.CustomerService;
-import model.AgeRangeFilter;
-import model.Customer;
-import model.Pet;
+import model.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.graphql.data.method.annotation.Argument;
 import org.springframework.graphql.data.method.annotation.QueryMapping;
+import org.springframework.graphql.data.method.annotation.SchemaMapping;
 import org.springframework.stereotype.Controller;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
@@ -77,10 +76,44 @@ public class GraphqlController {
         return customerService.filterbyAgeRange(filter);
     }
 
-        @QueryMapping(name = "customerByOrder")
+//    @QueryMapping(name = "customerByOrder")
+//    public Flux<Customer> customerByOrder2(@Argument Integer id) {
+//        return customerService.filterOrderId(id);
+//    }
+
+
+    @SchemaMapping(typeName = "Customer", field = "name")
+    public String name(Customer customer) {
+        return customer.getName() +":"+ System.currentTimeMillis();
+    }
+
+    @SchemaMapping(typeName = "Query", field = "customerByOrder")
     public Flux<Customer> customerByOrder(@Argument Integer id) {
         return customerService.filterOrderId(id);
     }
 
+    @SchemaMapping(typeName = "Customer", field = "orders")
+    public Flux<CustomerOrder> ordermania(Customer customer) {
+        System.out.println("---ordermania----");
+        return customerService.filterOrderByCustomer(customer);
+    }
+
+//        @SchemaMapping(typeName = "Customer", field = "orders")
+//    public Flux<List<CustomerOrder>> ordersCustomers(List<Customer> customers) {
+//        System.out.println("---ordersCustomers----");
+//        return customerService.getOrdersByCustomers(customers);
+//    }
+
+    @SchemaMapping(typeName = "Query", field = "fetchOrders")
+    public Flux<List<CustomerOrder>> customerOrders(@Argument List<CategoryInput>customers) {
+        return customerService.fetchOrders(customers.stream().map(CategoryInput::getName).toList());
+
+    }
+
+    @SchemaMapping(typeName = "Query", field = "fetchCustomers")
+    public Flux<Customer> fetchCustomers(@Argument List<CategoryInput>customers) {
+        List<String> names = customers.stream().map(CategoryInput::getName).toList();
+        return customerService.fetchCustomers(names);
+    }
 
 }

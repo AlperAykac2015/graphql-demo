@@ -10,8 +10,9 @@ type Query {
     customersNameContains(name: String!): [Customer]
     customerByAgeRange(filter: AgeRangeFilter!): [Customer]
     customerByOrder(id: ID!): [Customer]
+    fetchOrders( customers: [CustomerInput]!): [[CustomerOrder]]
+    fetchCustomers( customers: [CategoryInput]!): [Customer]
 }
-
 
 type Pet  {
     name: String
@@ -23,15 +24,24 @@ type Customer {
     name: String
     age: Int
     city: String
-    order: [CustomerOrder]
+    orders: [CustomerOrder]!
 }
 
 type CustomerOrder {
-    id : ID!
+    id : ID
     description: String
 }
 
 input AgeRangeFilter {
     minAge: Int!
     maxAge: Int!
+}
+
+input CustomerInput {
+    name: String
+}
+
+
+input CategoryInput {
+    name: String
 }

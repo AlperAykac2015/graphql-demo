@@ -89,7 +89,7 @@ query customerByOrder {
         name
         age
         city
-        order {
+        orders {
           description
           id
         }
@@ -105,5 +105,59 @@ query customerByAgeRange {
         name
         age
         city
+        orders {
+            id
+            description
+        }
+    }
+}
+
+
+###################
+GRAPHQL http://{{exampleServer}}/graphql
+
+query fetchOrders {
+    fetchOrders(customers: [
+        {
+            name: "Sam",
+        },
+        {
+            name: "John",
+        },
+        {
+            name: "Mike",
+        },
+        {
+            name: "Jake",
+        }
+    ]) {
+            id
+            description
+        }
+}
+
+###################
+GRAPHQL http://{{exampleServer}}/graphql
+
+query fetchCustomers {
+    fetchCustomers(customers: [
+        {
+            name: "Cat1",
+        },
+        {
+            name: "Cat3",
+        },
+        {
+            name: "Cat4",
+        }
+    ]) {
+        id
+        name
+        age
+        city
+        orders {
+            id
+            description
+        }
     }
 }
